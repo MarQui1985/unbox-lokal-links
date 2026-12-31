@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unbox Lokal | Tech &amp; Smart Finds PH</title>
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --card: #151923;
+      --card-hover: #1c2230;
+      --border: #262d3d;
+      --text: #f3f5f8;
+      --muted: #9aa4b2;
+      --accent: #ff6b2b;
+      --accent-soft: rgba(255, 107, 43, 0.16);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #182032 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 28px 16px 48px;
+    }
+    .wrap { max-width: 520px; margin: 0 auto; }
+    .header { text-align: center; margin-bottom: 22px; }
+    .avatar {
+      width: 72px; height: 72px; border-radius: 50%;
+      margin: 0 auto 12px;
+      background: linear-gradient(135deg, #ff6b2b, #ff9f43);
+      display: grid; place-items: center;
+      font-weight: 800; font-size: 24px; color: #fff;
+      box-shadow: 0 8px 24px rgba(255, 107, 43, 0.35);
+    }
+    h1 { margin: 0; font-size: 22px; letter-spacing: -0.3px; }
+    .sub { margin: 6px 0 0; color: var(--muted); font-size: 14px; }
+    .search {
+      width: 100%; padding: 12px 14px; margin: 18px 0 16px;
+      border-radius: 12px; border: 1px solid var(--border);
+      background: var(--card); color: var(--text); font-size: 14px;
+      outline: none;
+    }
+    .search:focus { border-color: var(--accent); }
+    .list { display: flex; flex-direction: column; gap: 12px; }
+    .card {
+      display: block; text-decoration: none; color: inherit;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 16px;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+    .card:hover { transform: translateY(-2px); background: var(--card-hover); border-color: var(--accent); }
+    .card-top { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+    .badge-new {
+      background: var(--accent); color: #fff; font-size: 11px;
+      font-weight: 700; padding: 3px 8px; border-radius: 999px;
+    }
+    .price {
+      background: var(--accent-soft); color: #ff9a6c; font-size: 12px;
+      font-weight: 700; padding: 3px 9px; border-radius: 999px;
+    }
+    .card-title { font-size: 16px; font-weight: 700; line-height: 1.35; }
+    .card-cta { margin-top: 8px; font-size: 13px; font-weight: 600; color: #ff8c5a; }
+    .card-date { margin-top: 4px; font-size: 11px; color: var(--muted); }
+    .empty { text-align: center; color: var(--muted); padding: 24px; background: var(--card); border-radius: 14px; }
+    .footer { text-align: center; margin-top: 28px; font-size: 12px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <div class="avatar">UL</div>
+      <h1>Unbox Lokal</h1>
+      <p class="sub">Tech &amp; Smart Finds PH • Verified Budol Links</p>
+    </div>
+    <input id="q" class="search" type="search" placeholder="Search find (e.g. fan, powerbank, charger)..." />
+    <div id="list" class="list">
+<div class="empty">Wala pang na-approve na finds. Abangan ang next budol!</div>
+    </div>
+    <div class="footer">Affiliate links may earn a small commission at no extra cost to you.</div>
+  </div>
+  <script>
+    const q = document.getElementById('q');
+    const cards = Array.from(document.querySelectorAll('.card'));
+    q.addEventListener('input', () => {
+      const term = q.value.trim().toLowerCase();
+      cards.forEach(c => {
+        c.style.display = c.innerText.toLowerCase().includes(term) ? 'block' : 'none';
+      });
+    });
+  </script>
+</body>
+</html>
